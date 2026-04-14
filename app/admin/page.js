@@ -14,7 +14,7 @@ export default async function AdminPage() {
 
   // ── Fetch projects ────────────────────────────────
   const projects = await sql`
-    SELECT id, title, category, stack, year, hue, position
+    SELECT id, title, category, stack, year, hue, position, link
     FROM projects
     ORDER BY position ASC
   `;
@@ -87,6 +87,7 @@ export default async function AdminPage() {
           </div>
           <input name="category" placeholder="Category (e.g. Mobile App · Fintech)" required style={inputStyle} />
           <input name="stack" placeholder="Stack (e.g. Flutter · Node)" required style={inputStyle} />
+          <input name="link" placeholder="Link (e.g. https://example.com)" style={inputStyle} />
 
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
             <label style={{ fontSize: 11 }}>Accent color:</label>

@@ -13,6 +13,7 @@ const CORAL = "#FF5A36";
 const ELEC  = "#2945FF";
 const DIM   = "#6E6A62";
 
+
 export default function Devery({ projects = [] }) {
   const [clock, setClock] = useState("");
   const [dot, setDot] = useState({ x: -100, y: -100 });
@@ -908,20 +909,20 @@ export default function Devery({ projects = [] }) {
           </div>
         </div>
 
-        <div>
-          {projects.map((p, i) => (
-            <div className="proj" key={p.id}>
-              <span className="proj-num">{String(i + 1).padStart(2, "0")}</span>
-              <span className="proj-title">{p.title}</span>
-              <span className="proj-meta">{p.category}</span>
-              <span className="proj-stack">
-                <span className="proj-swatch" style={{ background: p.hue }} />
-                {p.stack}
-              </span>
-              <span className="proj-arrow">↗</span>
-            </div>
-          ))}
-        </div>
+        {projects.map((p, i) => (
+          <a href={p.link} target="_blank" rel="noopener noreferrer" style={{ cursor: "pointer" }}>
+                <div className="proj" key={p.id}>
+                  <span className="proj-num">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="proj-title">{p.title}</span>
+                  <span className="proj-meta">{p.category}</span>
+                <span className="proj-stack">
+                  <span className="proj-swatch" style={{ background: p.hue }} />
+                  {p.stack}
+                </span>
+                <span className="proj-arrow">↗</span>
+              </div>
+          </a>
+      ))}
       </section>
 
       {/* ─── NUMERIC SLAB ────────────────────────────────── */}

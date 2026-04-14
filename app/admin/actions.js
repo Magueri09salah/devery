@@ -42,6 +42,7 @@ export async function addProject(formData) {
   const title    = formData.get("title");
   const category = formData.get("category");
   const stack    = formData.get("stack");
+  const link    = formData.get("link");
   const year     = formData.get("year");
   const hue      = formData.get("hue") || "#FF5A36";
 
@@ -50,8 +51,8 @@ export async function addProject(formData) {
   const nextPosition = Number(maxResult[0].max) + 1;
 
   await sql`
-    INSERT INTO projects (title, category, stack, year, hue, position)
-    VALUES (${title}, ${category}, ${stack}, ${year}, ${hue}, ${nextPosition})
+    INSERT INTO projects (title, category, stack, link, year, hue, position)
+    VALUES (${title}, ${category}, ${stack}, ${link}, ${year}, ${hue}, ${nextPosition})
   `;
 
   // Tell Next.js: the homepage's data has changed, refetch it next time
